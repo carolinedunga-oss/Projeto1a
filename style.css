@@ -1,0 +1,200 @@
+/* ===================================================
+   PALETA DE CORES & VARIÁVEIS
+   Tons Frios: Azul Névoa, Lavanda, Salvia
+   Tons Quentes: Pêssego Suave, Terracota Rosado, Bege
+=================================================== */
+:root {
+    --bg-gradient: linear-gradient(135deg, #eef3f7 0%, #fcf7f4 50%, #f8ede8 100%);
+    --cor-fria-principal: #7b9acc;
+    --cor-fria-suave: #dbe4ee;
+    --cor-quente-principal: #e08e79;
+    --cor-quente-suave: #f4dcd3;
+    --texto-escuro: #4a4e58;
+    --texto-suave: #7a7f8d;
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --fonte-serifa: 'Cormorant Garamond', serif;
+    --fonte-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--texto-escuro);
+    font-family: var(--fonte-sans);
+    line-height: 1.7;
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Elemento Decorativo no Fundo */
+.decoracao-bg {
+    position: absolute;
+    top: 30px;
+    right: 5%;
+    opacity: 0.6;
+    z-index: -1;
+    animation: flutuar 6s ease-in-out infinite alternate;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cor-fria-principal);
+    font-weight: 500;
+}
+
+.header h1 {
+    font-family: var(--fonte-serifa);
+    font-size: 3rem;
+    font-weight: 400;
+    margin: 15px 0;
+    background: linear-gradient(45deg, var(--cor-fria-principal), var(--cor-quente-principal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: var(--texto-suave);
+    font-style: italic;
+    font-family: var(--fonte-serifa);
+}
+
+/* Container de Posts */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Cards com Estilo Delicado (Glassmorphism sutil) */
+.card-post {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 30px rgba(180, 190, 200, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(224, 142, 121, 0.15);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.badge-frio {
+    background-color: var(--cor-fria-suave);
+    color: var(--cor-fria-principal);
+}
+
+.badge-quente {
+    background-color: var(--cor-quente-suave);
+    color: var(--cor-quente-principal);
+}
+
+.card-post h2 {
+    font-family: var(--fonte-serifa);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.data {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    margin-bottom: 15px;
+}
+
+/* Divisor Frio-Quente */
+.divisor-delicado {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0 20px;
+}
+
+.ponto-frio {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cor-fria-principal);
+}
+
+.ponto-quente {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cor-quente-principal);
+}
+
+.linha {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--cor-fria-suave), var(--cor-quente-suave));
+}
+
+.card-post p {
+    font-size: 1rem;
+    color: var(--texto-escuro);
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.btn-leia-mais {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cor-quente-principal);
+    transition: color 0.2s ease;
+}
+
+.btn-leia-mais:hover {
+    color: var(--cor-fria-principal);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 50px 20px 20px;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    font-family: var(--fonte-serifa);
+}
